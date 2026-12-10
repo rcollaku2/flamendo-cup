@@ -3,525 +3,611 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flamendo Cup — Kampionat Lokal 5+1</title>
+  <title>Flamendo Cup — Menaxhimi i Turneut</title>
+  <meta name="theme-color" content="#0b1510" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --border: #263247;
-      --text: #f3f6fb;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-2: #059669;
-      --gold: #f59e0b;
-      --red: #ef4444;
-      --blue: #3b82f6;
+      --bg: #070d0a;
+      --card: #0e1a14;
+      --card-2: #13231b;
+      --border: #1e372a;
+      --accent: #18b566;
+      --accent-2: #128c4e;
+      --text: #eef6f1;
+      --muted: #98b2a3;
+      --gold: #f5b942;
+      --danger: #e05252;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #102419 0%, var(--bg) 65%);
       color: var(--text);
-      line-height: 1.45;
+      min-height: 100vh;
       padding-bottom: 48px;
     }
-    .container { max-width: 1050px; margin: 0 auto; padding: 14px; }
-    header {
-      background: linear-gradient(135deg, #111b2b 0%, #0d281f 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
       padding: 16px;
-      margin-bottom: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #10261b 0%, #0b1610 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      margin-bottom: 14px;
     }
-    .brand h1 { font-size: 1.45rem; display: flex; align-items: center; gap: 8px; }
-    .pill {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 3px 9px;
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: rgba(24, 181, 102, 0.14);
+      border: 1px solid rgba(24, 181, 102, 0.35);
+      color: #9bf2c5;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
-      margin-top: 6px;
-      margin-right: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
-    .gold-badge {
-      display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-left: 6px;
-    }
-    .admin-btn {
+
+    .btn {
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 14px;
       border-radius: 10px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: 0.15s ease;
     }
-    .admin-btn.active {
+
+    .btn:hover { border-color: var(--accent); }
+
+    .btn-primary {
       background: var(--accent);
-      color: #04130d;
+      color: #06110b;
       border-color: var(--accent);
     }
+
+    .btn-primary:hover { background: var(--accent-2); color: #fff; }
+
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
     }
+
     .tab {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
       white-space: nowrap;
-      font-size: 0.9rem;
     }
+
     .tab.active {
       background: var(--accent);
-      color: #04130d;
+      color: #06110b;
       border-color: var(--accent);
     }
-    .card {
+
+    .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 16px;
       margin-bottom: 14px;
     }
+
     .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
       margin-bottom: 12px;
     }
+
     select, input {
+      width: 100%;
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
     }
-    button.btn {
-      background: var(--accent);
-      color: #04130d;
-      border: none;
-      padding: 8px 13px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.88rem;
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
     }
-    button.btn.secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    button.btn.danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
+
     .match-card {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 10px;
       cursor: pointer;
+      transition: 0.15s ease;
     }
-    .match-top {
+
+    .match-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .match-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      gap: 8px;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
-    .live-tag { color: #f87171; font-weight: 700; }
-    .match-row {
+
+    .match-teams {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 1rem;
     }
+
     .team-right { text-align: right; }
+
     .score-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .group-title {
+      font-size: 1.05rem;
       font-weight: 800;
-      min-width: 62px;
-      text-align: center;
+      margin-bottom: 10px;
+      color: #9bf2c5;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
-    .qual { border-left: 3px solid var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
     }
+
     .modal-backdrop.open { display: flex; }
+
     .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
     }
-    .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sub-list {
+      margin: 10px 0 14px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .sub-list li { margin-bottom: 5px; }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div class="brand">
+    <div class="hero">
+      <div class="hero-top">
         <h1>⚽ Flamendo Cup</h1>
-        <div>
-          <span class="pill">24 Ekipe • 4 Grupe (A–D)</span>
-          <span class="pill">Nisja: 12 Dhjetor 2026</span>
-          <span class="pill">Formati 5+1 • Max 4 Zëvendësime</span>
-        </div>
+        <button id="adminToggleBtn" class="btn" type="button">🔒 Regjimi Admin</button>
       </div>
-      <button id="adminToggle" class="admin-btn">🔒 Modaliteti Admin</button>
-    </header>
-
-    <div class="tabs">
-      <button class="tab active" data-tab="matches">Ndeshjet</button>
-      <button class="tab" data-tab="standings">Renditja</button>
-      <button class="tab" data-tab="knockout">Faza Finale</button>
-      <button class="tab" data-tab="stats">Statistikat</button>
-      <button class="tab" data-tab="squads">Lojtarët (5+1 & 4 Zëv.)</button>
-      <button class="tab" data-tab="manage">Menaxho & JSON</button>
+      <div class="badges">
+        <span class="badge">24 Ekipe • 4 Grupe (A–D)</span>
+        <span class="badge">Nisja: 12 Dhjetor 2026</span>
+        <span class="badge">Formati 5+1 • Maks. 4 Zëvendësime</span>
+      </div>
+      <div id="adminControls" class="hidden">
+        <button id="resetDataBtn" class="btn btn-sm" type="button">↺ Rivendos të dhënat fillestare</button>
+      </div>
     </div>
 
-    <div id="view-matches" class="view"></div>
-    <div id="view-standings" class="view" style="display:none"></div>
-    <div id="view-knockout" class="view" style="display:none"></div>
-    <div id="view-stats" class="view" style="display:none"></div>
-    <div id="view-squads" class="view" style="display:none"></div>
-    <div id="view-manage" class="view" style="display:none"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="matches" type="button">Ndeshjet</button>
+      <button class="tab" data-tab="rankings" type="button">Renditja</button>
+      <button class="tab" data-tab="final" type="button">Faza Finale</button>
+      <button class="tab" data-tab="stats" type="button">Statistikat</button>
+    </div>
+
+    <section id="tab-matches" class="panel">
+      <div class="filters">
+        <select id="weekFilter" aria-label="Filtro sipas javës">
+          <option value="all">Të gjitha javët (Nisja: 12 Dhjetor 2026)</option>
+          <option value="1">Java 1 — 12 Dhjetor 2026</option>
+          <option value="2">Java 2 — 19 Dhjetor 2026</option>
+          <option value="3">Java 3 — 26 Dhjetor 2026</option>
+        </select>
+        <select id="groupFilter" aria-label="Filtro sipas grupit">
+          <option value="all">Të gjitha grupet (A–D)</option>
+          <option value="A">Grupi A</option>
+          <option value="B">Grupi B</option>
+          <option value="C">Grupi C</option>
+          <option value="D">Grupi D</option>
+        </select>
+      </div>
+      <p class="hint">Klikoni mbi çdo ndeshje për formacionin 5+1, zëvendësimet (maks. 4) ose kontrollin e administratorit.</p>
+      <div id="matchesList"></div>
+    </section>
+
+    <section id="tab-rankings" class="panel hidden">
+      <div id="rankingsContainer"></div>
+    </section>
+
+    <section id="tab-final" class="panel hidden">
+      <div class="group-title">Faza me Elimminim Direkt (Çerekfinale • Gjysmëfinale • Finale)</div>
+      <p class="hint">Dy ekipet më të mira të secilit grup (A–D) kalojnë në fazën finale.</p>
+      <div id="knockoutContainer"></div>
+    </section>
+
+    <section id="tab-stats" class="panel hidden">
+      <div class="group-title">Statistikat e Turneut (Formati 5+1)</div>
+      <p class="hint">Pasqyra e ekipeve sipas golave të shënuar dhe zëvendësimeve të regjistruara (maksimumi 4 për ndeshje/ekip).</p>
+      <div id="statsContainer"></div>
+    </section>
   </div>
 
-  <div id="matchModal" class="modal-backdrop">
-    <div class="modal" id="matchModalContent"></div>
+  <div id="matchModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" style="font-size: 1.15rem;">Detajet e ndeshjes</h2>
+        <button id="closeModalBtn" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "flamendo_cup_2026_v1";
-    const CHAMPION_TEAM = "FC Rrajca";
-    const START_DATE = new Date(2026, 11, 12);
+    const STORAGE_KEY = "flamendo_cup_2026_sq_v1";
 
     const GROUPS = {
-      A: ["FC Katjeli", "FC Hotolishti", "FC Kokreva", "FC Karriqi", "FC Librazhdi", "FC Quksi"],
-      B: ["FC Top Music", "FC Prrenjas Fshati", "FC Xhyra", "FC Rrajca", "FC Ilyrians", "FC Debrova"],
-      C: ["FC Kozici", "FC Pishkashi", "FC Vortex", "FC Skenderbeu", "FC Viena Komerc (Struga)", "FC Mokra"],
-      D: ["FC Zall Torra", "FC Stari", "FC Guri Bletes", "FC Kostricani", "FC Furia e Kuqe", "Halit Berzeshta"]
+      A: ["FC Katjeli", "FC Quxi", "FC Hotolishti", "FC Librazhdi", "FC Përrenjasi", "FC Struga"],
+      B: ["KF Tirana", "KF Elbasani", "KF Korça", "KF Pogradeci", "KF Gramshi", "KF Peqini"],
+      C: ["FC Durrësi", "FC Shkodra", "FC Vlora", "FC Berati", "FC Fieri", "FC Lezha"],
+      D: ["FC Kukësi", "FC Peshkopia", "FC Gjirokastra", "FC Saranda", "FC Tepelena", "FC Bulqiza"]
     };
 
-    function createInitialState() {
-      const players = [];
-      let pid = 1;
-      Object.entries(GROUPS).forEach(([group, teams]) => {
-        teams.forEach((team) => {
-          for (let i = 1; i <= 10; i++) {
-            const isStarter = i <= 6;
-            const role = i === 1 ? "Portier (GK)" : isStarter ? "Lojtar Fushe (5+1)" : "Zëvendësues";
-            players.push({
-              id: pid++,
-              name: `Lojtari ${i} (${team.replace("FC ", "")})`,
-              team,
-              group,
-              number: i,
-              role,
-              starter: isStarter,
-              goals: 0,
-              yellow: 0,
-              red: 0
-            });
-          }
-        });
-      });
-
+    function createInitialMatches() {
+      const dates = ["12 Dhjetor 2026", "19 Dhjetor 2026", "26 Dhjetor 2026"];
+      const times = ["16:00", "17:00", "18:00"];
       const matches = [];
-      let mid = 1;
+      let id = 1;
+
       Object.entries(GROUPS).forEach(([group, teams]) => {
-        const n = teams.length;
-        const arr = [...teams];
-        for (let round = 0; round < n - 1; round++) {
-          const matchDate = new Date(START_DATE);
-          matchDate.setDate(START_DATE.getDate() + round * 3);
-          const dateStr = matchDate.toLocaleDateString("sq-AL", { day: "2-digit", month: "long", year: "numeric" });
-          for (let i = 0; i < n / 2; i++) {
-            const home = arr[i];
-            const away = arr[n - 1 - i];
+        for (let week = 1; week <= 3; week++) {
+          const base = (week - 1) * 2;
+          const pairings = [
+            [teams[base % teams.length], teams[(base + 1) % teams.length]],
+            [teams[(base + 2) % teams.length], teams[(base + 3) % teams.length]]
+          ];
+          pairings.forEach(([home, away], idx) => {
             matches.push({
-              id: mid++,
-              round: round + 1,
+              id: id++,
               group,
-              date: dateStr,
-              time: `${16 + (i % 3)}:00`,
+              week,
+              date: dates[week - 1],
+              time: times[idx % times.length],
               home,
               away,
-              homeScore: 0,
-              awayScore: 0,
-              status: "UPCOMING",
-              minute: 0,
-              events: [],
-              subsCount: { home: 0, away: 0 }
+              homeGoals: 0,
+              awayGoals: 0,
+              played: false,
+              lineupHome: ["Portieri", "Mbrojtësi 1", "Mbrojtësi 2", "Mesfushori 1", "Mesfushori 2", "Sulmuesi"],
+              lineupAway: ["Portieri", "Mbrojtësi 1", "Mbrojtësi 2", "Mesfushori 1", "Mesfushori 2", "Sulmuesi"],
+              subsHome: [],
+              subsAway: []
             });
-          }
-          const last = arr.pop();
-          arr.splice(1, 0, last);
+          });
         }
       });
 
-      return {
-        admin: false,
-        activeTab: "matches",
-        selectedRound: "ALL",
-        selectedGroup: "ALL",
-        selectedSquadTeam: "FC Rrajca",
-        players,
-        matches,
-        knockout: []
-      };
+      return matches;
     }
 
     let state = loadState();
+    let isAdmin = false;
+    let activeMatchId = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return { ...createInitialState(), ...JSON.parse(raw) };
+        if (raw) return JSON.parse(raw);
       } catch (e) {}
-      return createInitialState();
+      return { matches: createInitialMatches() };
     }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function teamBadge(name) {
-      return name === CHAMPION_TEAM
-        ? `${name}<span class="gold-badge">🏆 Kampione në fuqi</span>`
-        : name;
-    }
-
-    function computeStandings(group) {
-      const teams = GROUPS[group];
-      const stats = {};
-      teams.forEach((t) => {
-        stats[t] = { team: t, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 };
-      });
-      state.matches
-        .filter((m) => m.group === group && m.status === "FINISHED")
-        .forEach((m) => {
-          const h = stats[m.home];
-          const a = stats[m.away];
-          if (!h || !a) return;
-          h.mp++; a.mp++;
-          h.gf += m.homeScore; h.ga += m.awayScore;
-          a.gf += m.awayScore; a.ga += m.homeScore;
-          if (m.homeScore > m.awayScore) {
-            h.w++; h.pts += 3; a.l++;
-          } else if (m.homeScore < m.awayScore) {
-            a.w++; a.pts += 3; h.l++;
-          } else {
-            h.d++; a.d++; h.pts += 1; a.pts += 1;
-          }
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        ["matches", "rankings", "final", "stats"].forEach((name) => {
+          document.getElementById("tab-" + name).classList.toggle("hidden", name !== target);
         });
-      Object.values(stats).forEach((s) => (s.gd = s.gf - s.ga));
-      return Object.values(stats).sort(
-        (x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.team.localeCompare(y.team)
-      );
-    }
-
-    function renderAll() {
-      saveState();
-      const adminBtn = document.getElementById("adminToggle");
-      adminBtn.textContent = state.admin ? "🔓 Admin Aktiv" : "🔒 Modaliteti Admin";
-      adminBtn.classList.toggle("active", state.admin);
-
-      document.querySelectorAll(".tab").forEach((t) => {
-        t.classList.toggle("active", t.dataset.tab === state.activeTab);
+        if (target === "rankings") renderRankings();
+        if (target === "final") renderFinalStage();
+        if (target === "stats") renderStats();
       });
-      document.querySelectorAll(".view").forEach((v) => {
-        v.style.display = v.id === `view-${state.activeTab}` ? "block" : "none";
-      });
+    });
 
-      if (state.activeTab === "matches") renderMatches();
-      if (state.activeTab === "standings") renderStandings();
-      if (state.activeTab === "knockout") renderKnockout();
-      if (state.activeTab === "stats") renderStats();
-      if (state.activeTab === "squads") renderSquads();
-      if (state.activeTab === "manage") renderManage();
-    }
+    document.getElementById("adminToggleBtn").addEventListener("click", () => {
+      isAdmin = !isAdmin;
+      const btn = document.getElementById("adminToggleBtn");
+      btn.textContent = isAdmin ? "🔓 Regjimi Admin (Aktiv)" : "🔒 Regjimi Admin";
+      btn.classList.toggle("btn-primary", isAdmin);
+      document.getElementById("adminControls").classList.toggle("hidden", !isAdmin);
+      if (activeMatchId !== null) openMatchModal(activeMatchId);
+    });
+
+    document.getElementById("resetDataBtn").addEventListener("click", () => {
+      if (confirm("Jeni të sigurt që doni të rivendosni të gjitha rezultatet dhe zëvendësimet?")) {
+        state = { matches: createInitialMatches() };
+        saveState();
+        renderMatches();
+        renderRankings();
+        renderFinalStage();
+        renderStats();
+      }
+    });
+
+    document.getElementById("weekFilter").addEventListener("change", renderMatches);
+    document.getElementById("groupFilter").addEventListener("change", renderMatches);
 
     function renderMatches() {
-      const el = document.getElementById("view-matches");
+      const weekVal = document.getElementById("weekFilter").value;
+      const groupVal = document.getElementById("groupFilter").value;
+      const list = document.getElementById("matchesList");
+
       const filtered = state.matches.filter((m) => {
-        if (state.selectedRound !== "ALL" && String(m.round) !== String(state.selectedRound)) return false;
-        if (state.selectedGroup !== "ALL" && m.group !== state.selectedGroup) return false;
-        return true;
+        const weekOk = weekVal === "all" || String(m.week) === weekVal;
+        const groupOk = groupVal === "all" || m.group === groupVal;
+        return weekOk && groupOk;
       });
 
-      el.innerHTML = `
-        <div class="card">
-          <div class="filters">
-            <select id="filterRound">
-              <option value="ALL">Të gjitha javët (Nisja: 12 Dhjetor 2026)</option>
-              ${[1, 2, 3, 4, 5].map((r) => `<option value="${r}" ${String(state.selectedRound) === String(r) ? "selected" : ""}>Java ${r}</option>`).join("")}
-            </select>
-            <select id="filterGroup">
-              <option value="ALL">Të gjitha grupet (A–D)</option>
-              ${["A", "B", "C", "D"].map((g) => `<option value="${g}" ${state.selectedGroup === g ? "selected" : ""}>Grupi ${g}</option>`).join("")}
-            </select>
+      list.innerHTML = filtered.map((m) => `
+        <div class="match-card" onclick="openMatchModal(${m.id})">
+          <div class="match-meta">
+            <span>Grupi ${m.group} • Java ${m.week}</span>
+            <span>${m.date} • ${m.time}</span>
           </div>
-          <p class="muted">Klikoni mbi çdo ndeshje për formacionin 5+1, zëvendësimet (max 4) ose kontrollin Admin.</p>
+          <div class="match-teams">
+            <div>${m.home}</div>
+            <div class="score-box">${m.homeGoals} - ${m.awayGoals}</div>
+            <div class="team-right">${m.away}</div>
+          </div>
         </div>
-        ${filtered.map((m) => {
-          const statusLabel =
-            m.status === "LIVE"
-              ? `<span class="live-tag">● LIVE ${m.minute}'</span>`
-              : m.status === "FINISHED"
-              ? "Përfunduar"
-              : `${m.date} • ${m.time}`;
-          return `
-            <div class="match-card" onclick="openMatchModal(${m.id})">
-              <div class="match-top">
-                <span>Grupi ${m.group} • Java ${m.round}</span>
-                <span>${statusLabel}</span>
-              </div>
-              <div class="match-row">
-                <div>${teamBadge(m.home)}</div>
-                <div class="score-box">${m.homeScore} - ${m.awayScore}</div>
-                <div class="team-right">${teamBadge(m.away)}</div>
-              </div>
-            </div>
-          `;
-        }).join("")}
-      `;
-
-      document.getElementById("filterRound").onchange = (e) => {
-        state.selectedRound = e.target.value;
-        renderMatches();
-      };
-      document.getElementById("filterGroup").onchange = (e) => {
-        state.selectedGroup = e.target.value;
-        renderMatches();
-      };
+      `).join("");
     }
 
-    function renderStandings() {
-      const el = document.getElementById("view-standings");
-      el.innerHTML = `<div class="grid-2">${["A", "B", "C", "D"].map((g) => {
-        const rows = computeStandings(g);
+    function computeGroupTable(group) {
+      const stats = {};
+      GROUPS[group].forEach((team) => {
+        stats[team] = { team, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0, subs: 0 };
+      });
+
+      state.matches.filter((m) => m.group === group).forEach((m) => {
+        stats[m.home].subs += m.subsHome.length;
+        stats[m.away].subs += m.subsAway.length;
+
+        if (!m.played) return;
+        const h = stats[m.home];
+        const a = stats[m.away];
+        h.p++; a.p++;
+        h.gf += m.homeGoals; h.ga += m.awayGoals;
+        a.gf += m.awayGoals; a.ga += m.homeGoals;
+
+        if (m.homeGoals > m.awayGoals) {
+          h.w++; h.pts += 3; a.l++;
+        } else if (m.homeGoals < m.awayGoals) {
+          a.w++; a.pts += 3; h.l++;
+        } else {
+          h.d++; a.d++; h.pts += 1; a.pts += 1;
+        }
+      });
+
+      return Object.values(stats).sort((x, y) => {
+        if (y.pts !== x.pts) return y.pts - x.pts;
+        const gdX = x.gf - x.ga;
+        const gdY = y.gf - y.ga;
+        if (gdY !== gdX) return gdY - gdX;
+        return y.gf - x.gf;
+      });
+    }
+
+    function renderRankings() {
+      const container = document.getElementById("rankingsContainer");
+      container.innerHTML = Object.keys(GROUPS).map((group) => {
+        const rows = computeGroupTable(group);
         return `
-          <div class="card">
-            <h3>Grupi ${g}</h3>
-            <p class="muted" style="margin-bottom:8px">4 të parat kalojnë në 1/8 e finales</p>
-            <table>
-              <thead>
-                <tr><th>#</th><th>Ekipi</th><th>N</th><th>F</th><th>B</th><th>H</th><th>Gol</th><th>Pikë</th></tr>
-              </thead>
-              <tbody>
-                ${rows.map((r, idx) => `
-                  <tr class="${idx < 4 ? "qual" : ""}">
-                    <td>${idx + 1}</td>
-                    <td>${teamBadge(r.team)}</td>
-                    <td>${r.mp}</td>
-                    <td>${r.w}</td>
-                    <td>${r.d}</td>
-                    <td>${r.l}</td>
-                    <td>${r.gf}:${r.ga}</td>
-                    <td><strong>${r.pts}</strong></td>
+          <div class="panel" style="margin-bottom: 12px;">
+            <div class="group-title">Grupi ${group}</div>
+            <div style="overflow-x: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Ekipi</th>
+                    <th class="num">N</th>
+                    <th class="num">F</th>
+                    <th class="num">B</th>
+                    <th class="num">H</th>
+                    <th class="num">G+/-</th>
+                    <th class="num">Pikë</th>
                   </tr>
-                `).join("")}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${rows.map((r, i) => {
+                    const diff = r.gf - r.ga;
+                    return `
+                      <tr>
+                        <td>${i + 1}</td>
+                        <td><strong>${r.team}</strong></td>
+                        <td class="num">${r.p}</td>
+                        <td class="num">${r.w}</td>
+                        <td class="num">${r.d}</td>
+                        <td class="num">${r.l}</td>
+                        <td class="num">${diff > 0 ? "+" + diff : diff}</td>
+                        <td class="num"><strong>${r.pts}</strong></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         `;
-      }).join("")}</div>`;
+      }).join("");
     }
 
-    function renderKnockout() {
-      const el = document.getElementById("view-knockout");
-      el.innerHTML = `
-        <div class="card">
-          <h3>Faza me Eliminim Direkt (1/8 • Çerekfinale • Gjysmëfinale • Finale)</h3>
-          <p class="muted" style="margin:6px 0 12px">Format 5+1 • Max 4 zëvendësime për ndeshje. 16 ekipe (4 nga secili grup A, B, C, D).</p>
-          ${state.admin ? `<button class="btn" id="genKnockoutBtn">Gjenero 1/8 e Finales nga Grupet</button>` : `<p class="muted">Aktivizo Modalitetin Admin për të gjeneruar çiftet.</p>`}
-        </div>
-        ${state.knockout.length ? state.knockout.map((tie) => `
-          <div class="match-card">
-            <div class="match-top"><span>${tie.stage}</span><span>5+1</span></div>
-            <div class="match-row">
-              <div>${teamBadge(tie.home)}</div>
-              <div class="score-box">VS</div>
-              <div class="team-right">${teamBadge(tie.away)}</div>
+    function renderFinalStage() {
+      const top = {};
+      Object.keys(GROUPS).forEach((g) => {
+        const table = computeGroupTable(g);
+        top[g] = [table[0]?.team || `1-shi i Grupit ${g}`, table[1]?.team || `2-ti i Grupit ${g}`];
+      });
+
+      const qf = [
+        [top.A[0], top.B[1]],
+        [top.C[0], top.D[1]],
+        [top.B[0], top.A[1]],
+        [top.D[0], top.C[1]]
+      ];
+
+      document.getElementById("knockoutContainer").innerHTML = `
+        <div class="group-title" style="font-size: 0.95rem;">Çerekfinalet</div>
+        ${qf.map(([t1, t2], idx) => `
+          <div class="match-card" style="cursor: default;">
+            <div class="match-meta"><span>Çerekfinale ${idx + 1}</span><span>Eliminim Direkt</span></div>
+            <div class="match-teams">
+              <div>${t1}</div>
+              <div class="score-box">vs</div>
+              <div class="team-right">${t2}</div>
             </div>
           </div>
-        `).join("") : `<div class="card"><p class="muted">Çiftet e fazës finale nuk janë gjeneruar ende.</p></div>`}
+        `).join("")}
       `;
-      const btn = document.getElementById("genKnockoutBtn");
-      if (btn) {
-        btn.onclick = () => {
-          const sA = computeStandings("A");
-          const sB = computeStandings("B");
-          const sC = computeStandings("C");
-          const sD = computeStandings("D");
-          state.knockout = [
-            { stage: "1/8 Finales #1", home: sA[0].team, away: sB[3].team },
-            { stage: "1/8 Finales #2", home: sB[0].team, away: sA[3].team },
-            { stage: "1/8 Finales #3", home: sC[0].team, away: sD[3].team },
-            { stage: "1/8 Finales #4", home: sD[0].team, away: sC[3].team },
-            { stage: "1/8 Finales #5", home: sA[1].team, away: sB[2].team },
-            { stage: "1/8 Finales #6", home: sB[1].team, away: sA[2].team },
-            { stage: "1/8 Finales #7", home: sC[1].team, away: sD[2].team },
-            { stage: "1/8 Finales #8", home: sD[1].team, away: sC[2].team }
-          ];
-          renderAll();
-        };
-      }
     }
 
     function renderStats() {
-      const el = document.getElementById("view-stats");
-      const topScorers = [...state.players].sort((a, b) => b.goals - a.goals).slice(0, 10);
-      el.innerHTML = `
-        <div class="card">
-          <h3>Golashënuesit më të mirë — Flamendo Cup</h3>
+      const allTeams = {};
+      Object.keys(GROUPS).forEach((g) => {
+        computeGroupTable(g).forEach((row) => {
+          allTeams[row.team] = { ...row, group: g };
+        });
+      });
+
+      const sorted = Object.values(allTeams).sort((a, b) => b.gf - a.gf || b.pts - a.pts);
+
+      document.getElementById("statsContainer").innerHTML = `
+        <div style="overflow-x: auto;">
           <table>
-            <thead><tr><th>#</th><th>Lojtari</th><th>Ekipi</th><th>Gola</th><th>🟨</th><th>🟥</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Ekipi</th>
+                <th>Gr.</th>
+                <th class="num">Gola Shënuar</th>
+                <th class="num">Gola Pësuar</th>
+                <th class="num">Zëvendësime (Maks. 4/nd.)</th>
+              </tr>
+            </thead>
             <tbody>
-              ${topScorers.map((p, i) => `
+              ${sorted.map((t) => `
                 <tr>
-                  <td>${i + 1}</td>
-                  <td>${p.name}</td>
-                  <td>${teamBadge(p.team)}</td>
-                  <td><strong>${p.goals}</strong></td>
-                  <td>${p.yellow}</td>
-                  <td>${p.red}</td>
+                  <td><strong>${t.team}</strong></td>
+                  <td>${t.group}</td>
+                  <td class="num">${t.gf}</td>
+                  <td class="num">${t.ga}</td>
+                  <td class="num">${t.subs}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -530,321 +616,129 @@
       `;
     }
 
-    function renderSquads() {
-      const el = document.getElementById("view-squads");
-      const allTeams = Object.values(GROUPS).flat();
-      const teamPlayers = state.players.filter((p) => p.team === state.selectedSquadTeam);
-      const starters = teamPlayers.filter((p) => p.starter);
-      const bench = teamPlayers.filter((p) => !p.starter);
+    function openMatchModal(matchId) {
+      activeMatchId = matchId;
+      const m = state.matches.find((item) => item.id === matchId);
+      if (!m) return;
 
-      el.innerHTML = `
-        <div class="card">
-          <h3>Organika e Ekipit (5+1 Titullarë + Max 4 Zëvendësime)</h3>
-          <div class="row-flex">
-            <select id="squadTeamSelect">
-              ${allTeams.map((t) => `<option value="${t}" ${t === state.selectedSquadTeam ? "selected" : ""}>${t}${t === CHAMPION_TEAM ? " (Kampione)" : ""}</option>`).join("")}
-            </select>
-            <span class="pill">Titullarë: ${starters.length}/6 (5+1)</span>
-            <span class="pill">Stoli / Zëvendësime: ${bench.length} (Max 4 zëv. në lojë)</span>
+      document.getElementById("modalTitle").textContent = `${m.home} vs ${m.away} (Grupi ${m.group})`;
+      const body = document.getElementById("modalBody");
+
+      const subsHomeHtml = m.subsHome.length
+        ? m.subsHome.map((s) => `<li>${s.out} ⇄ ${s.in} (${s.minute}')</li>`).join("")
+        : "<li>Nuk ka zëvendësime të regjistruara.</li>";
+
+      const subsAwayHtml = m.subsAway.length
+        ? m.subsAway.map((s) => `<li>${s.out} ⇄ ${s.in} (${s.minute}')</li>`).join("")
+        : "<li>Nuk ka zëvendësime të regjistruara.</li>";
+
+      body.innerHTML = `
+        <p class="hint">Java ${m.week} • ${m.date} • Ora ${m.time}</p>
+        <div class="grid-2">
+          <div>
+            <div class="group-title" style="font-size: 0.92rem;">Formacioni 5+1 (${m.home})</div>
+            <ul class="sub-list">${m.lineupHome.map((p) => `<li>${p}</li>`).join("")}</ul>
           </div>
-          ${state.admin ? `
-            <div class="row-flex" style="margin-top:10px">
-              <input id="newPlayerName" placeholder="Emri i lojtarit" />
-              <input id="newPlayerNum" type="number" placeholder="Nr" style="width:70px" />
-              <select id="newPlayerStarter">
-                <option value="1">Titullar (5+1)</option>
-                <option value="0">Zëvendësues</option>
-              </select>
-              <button class="btn" id="addPlayerBtn">+ Shto Lojtar</button>
-            </div>
-          ` : ""}
+          <div>
+            <div class="group-title" style="font-size: 0.92rem;">Formacioni 5+1 (${m.away})</div>
+            <ul class="sub-list">${m.lineupAway.map((p) => `<li>${p}</li>`).join("")}</ul>
+          </div>
         </div>
 
         <div class="grid-2">
-          <div class="card">
-            <h4>Titullarët 5+1 (${starters.length}/6)</h4>
-            <table>
-              <thead><tr><th>#</th><th>Lojtari</th><th>Roli</th><th>Gola</th><th></th></tr></thead>
-              <tbody>
-                ${starters.map((p) => `
-                  <tr>
-                    <td>${p.number}</td>
-                    <td>${p.name}</td>
-                    <td>${p.role}</td>
-                    <td>${p.goals}</td>
-                    <td>${state.admin ? `<button class="btn secondary" onclick="toggleStarter(${p.id})">→ Stol</button>` : ""}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
+          <div>
+            <div class="group-title" style="font-size: 0.92rem;">Zëvendësime ${m.home} (${m.subsHome.length}/4)</div>
+            <ul class="sub-list">${subsHomeHtml}</ul>
           </div>
-          <div class="card">
-            <h4>Zëvendësuesit (${bench.length})</h4>
-            <table>
-              <thead><tr><th>#</th><th>Lojtari</th><th>Gola</th><th></th></tr></thead>
-              <tbody>
-                ${bench.map((p) => `
-                  <tr>
-                    <td>${p.number}</td>
-                    <td>${p.name}</td>
-                    <td>${p.goals}</td>
-                    <td>${state.admin ? `
-                      <button class="btn secondary" onclick="toggleStarter(${p.id})">→ 5+1</button>
-                      <button class="btn danger" onclick="deletePlayer(${p.id})">✕</button>
-                    ` : ""}</td>
-                  </tr>
-                `).join("")}
-              </tbody>
-            </table>
+          <div>
+            <div class="group-title" style="font-size: 0.92rem;">Zëvendësime ${m.away} (${m.subsAway.length}/4)</div>
+            <ul class="sub-list">${subsAwayHtml}</ul>
           </div>
         </div>
-      `;
 
-      document.getElementById("squadTeamSelect").onchange = (e) => {
-        state.selectedSquadTeam = e.target.value;
-        renderSquads();
-      };
-
-      const addBtn = document.getElementById("addPlayerBtn");
-      if (addBtn) {
-        addBtn.onclick = () => {
-          const name = document.getElementById("newPlayerName").value.trim();
-          const num = parseInt(document.getElementById("newPlayerNum").value, 10) || (teamPlayers.length + 1);
-          const wantStarter = document.getElementById("newPlayerStarter").value === "1";
-          if (!name) return alert("Shkruani emrin e lojtarit.");
-          if (wantStarter && starters.length >= 6) {
-            return alert("Format 5+1: Maksimumi 6 titullarë (5 lojtarë + 1 portier). Regjistrojeni te Zëvendësuesit.");
-          }
-          const group = Object.entries(GROUPS).find(([, list]) => list.includes(state.selectedSquadTeam))?.[0] || "A";
-          state.players.push({
-            id: Date.now(),
-            name,
-            team: state.selectedSquadTeam,
-            group,
-            number: num,
-            role: wantStarter ? "Lojtar Fushe (5+1)" : "Zëvendësues",
-            starter: wantStarter,
-            goals: 0,
-            yellow: 0,
-            red: 0
-          });
-          renderAll();
-        };
-      }
-    }
-
-    function toggleStarter(id) {
-      const p = state.players.find((x) => x.id === id);
-      if (!p) return;
-      if (!p.starter) {
-        const count = state.players.filter((x) => x.team === p.team && x.starter).length;
-        if (count >= 6) return alert("Ekipi ka tashmë 6 titullarë (5+1).");
-        p.starter = true;
-        p.role = "Lojtar Fushe (5+1)";
-      } else {
-        p.starter = false;
-        p.role = "Zëvendësues";
-      }
-      renderAll();
-    }
-
-    function deletePlayer(id) {
-      state.players = state.players.filter((x) => x.id !== id);
-      renderAll();
-    }
-
-    function renderManage() {
-      const el = document.getElementById("view-manage");
-      el.innerHTML = `
-        <div class="card">
-          <h3>Rregullat & Eksport / Import të Dhënash</h3>
-          <p class="muted" style="margin:6px 0 12px">
-            Kampionati: <strong>Flamendo Cup</strong> • Nisja: <strong>12 Dhjetor 2026</strong> • Formati: <strong>5+1</strong> • Max <strong>4 zëvendësime</strong> • Kampione në fuqi: <strong>FC Rrajca</strong>.
-          </p>
-          <div class="row-flex">
-            <button class="btn" id="exportJsonBtn">⬇️ Eksporto JSON (flamendo-cup.json)</button>
-            <label class="btn secondary" style="cursor:pointer">
-              ⬆️ Importo JSON
-              <input type="file" id="importJsonInput" accept=".json" style="display:none" />
-            </label>
-            ${state.admin ? `<button class="btn danger" id="resetDataBtn">Rivendos Kampionatin</button>` : ""}
-          </div>
-        </div>
-      `;
-
-      document.getElementById("exportJsonBtn").onclick = () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "flamendo-cup.json";
-        a.click();
-        URL.revokeObjectURL(url);
-      };
-
-      document.getElementById("importJsonInput").onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            state = { ...createInitialState(), ...parsed };
-            renderAll();
-            alert("Të dhënat u importuan me sukses.");
-          } catch {
-            alert("Skedari JSON nuk është i vlefshëm.");
-          }
-        };
-        reader.readAsText(file);
-      };
-
-      const resetBtn = document.getElementById("resetDataBtn");
-      if (resetBtn) {
-        resetBtn.onclick = () => {
-          if (confirm("Të kthehen të gjitha rezultatet dhe lojtarët në gjendjen fillestare?")) {
-            state = createInitialState();
-            state.admin = true;
-            renderAll();
-          }
-        };
-      }
-    }
-
-    function openMatchModal(id) {
-      const m = state.matches.find((x) => x.id === id);
-      if (!m) return;
-      if (!m.subsCount) m.subsCount = { home: 0, away: 0 };
-      const modal = document.getElementById("matchModal");
-      const content = document.getElementById("matchModalContent");
-
-      const homePlayers = state.players.filter((p) => p.team === m.home);
-      const awayPlayers = state.players.filter((p) => p.team === m.away);
-
-      content.innerHTML = `
-        <div class="row-flex" style="justify-content:space-between">
-          <h3>${m.home} vs ${m.away}</h3>
-          <button class="btn secondary" onclick="closeMatchModal()">✕ Mbyll</button>
-        </div>
-        <p class="muted">Grupi ${m.group} • Java ${m.round} • ${m.date} • Zëvendësime: ${m.home} (${m.subsCount.home}/4) | ${m.away} (${m.subsCount.away}/4)</p>
-
-        ${state.admin ? `
-          <div class="card" style="margin-top:10px">
-            <h4>Kontrolli Live & Rezultati</h4>
-            <div class="row-flex">
-              <select id="mStatus">
-                <option value="UPCOMING" ${m.status === "UPCOMING" ? "selected" : ""}>E ardhshme</option>
-                <option value="LIVE" ${m.status === "LIVE" ? "selected" : ""}>LIVE</option>
-                <option value="FINISHED" ${m.status === "FINISHED" ? "selected" : ""}>Përfunduar</option>
-              </select>
-              <input id="mMin" type="number" value="${m.minute}" style="width:75px" placeholder="Min" />
-              <input id="mHomeScore" type="number" value="${m.homeScore}" style="width:70px" />
-              <span>-</span>
-              <input id="mAwayScore" type="number" value="${m.awayScore}" style="width:70px" />
-              <button class="btn" id="saveMatchBtn">Ruaj</button>
+        ${isAdmin ? `
+          <div class="panel" style="margin-top: 12px;">
+            <div class="group-title" style="font-size: 0.95rem;">Përditëso Rezultatin (Admin)</div>
+            <div class="grid-2">
+              <div>
+                <label class="hint">${m.home}</label>
+                <input id="homeGoalsInput" type="number" min="0" value="${m.homeGoals}" />
+              </div>
+              <div>
+                <label class="hint">${m.away}</label>
+                <input id="awayGoalsInput" type="number" min="0" value="${m.awayGoals}" />
+              </div>
             </div>
+            <button id="saveScoreBtn" class="btn btn-primary" type="button">Ruaj Rezultatin</button>
 
-            <h4 style="margin-top:12px">Regjistro Gol / Karton / Zëvendësim (Max 4)</h4>
-            <div class="row-flex">
-              <select id="evSide">
+            <div class="group-title" style="font-size: 0.95rem; margin-top: 16px;">Shto Zëvendësim (Maks. 4 për ekip)</div>
+            <div class="grid-2">
+              <select id="subTeamSelect">
                 <option value="home">${m.home}</option>
                 <option value="away">${m.away}</option>
               </select>
-              <select id="evType">
-                <option value="GOAL">⚽ Gol</option>
-                <option value="YELLOW">🟨 Karton i Verdhë</option>
-                <option value="RED">🟥 Karton i Kuq</option>
-                <option value="SUB">🔄 Zëvendësim (Max 4)</option>
-              </select>
-              <select id="evPlayer">
-                ${[...homePlayers, ...awayPlayers].map((p) => `<option value="${p.id}">${p.name} (${p.team})</option>`).join("")}
-              </select>
-              <button class="btn" id="addEventBtn">Shto</button>
+              <input id="subMinInput" type="number" min="1" max="90" placeholder="Minuta (p.sh. 24)" />
             </div>
+            <div class="grid-2">
+              <input id="subOutInput" type="text" placeholder="Lojtari që del" />
+              <input id="subInInput" type="text" placeholder="Lojtari që hyn" />
+            </div>
+            <button id="addSubBtn" class="btn" type="button">+ Regjistro Zëvendësimin</button>
           </div>
-        ` : ""}
-
-        <div class="grid-2" style="margin-top:10px">
-          <div class="card">
-            <h4>${m.home} (5+1)</h4>
-            ${homePlayers.filter((p) => p.starter).slice(0, 6).map((p) => `<div class="muted">#${p.number} ${p.name}</div>`).join("")}
-          </div>
-          <div class="card">
-            <h4>${m.away} (5+1)</h4>
-            ${awayPlayers.filter((p) => p.starter).slice(0, 6).map((p) => `<div class="muted">#${p.number} ${p.name}</div>`).join("")}
-          </div>
-        </div>
-
-        <div class="card">
-          <h4>Ngjarjet e Ndeshjes</h4>
-          ${m.events.length ? m.events.map((e) => `<div class="muted" style="margin-bottom:4px">${e}</div>`).join("") : `<div class="muted">Nuk ka ngjarje të regjistruara.</div>`}
-        </div>
+        ` : `<p class="hint">Aktivizoni <strong>Regjimi Admin</strong> lart për të ndryshuar rezultatin ose zëvendësimet.</p>`}
       `;
 
-      modal.classList.add("open");
+      document.getElementById("matchModal").classList.add("open");
 
-      const saveBtn = document.getElementById("saveMatchBtn");
-      if (saveBtn) {
-        saveBtn.onclick = () => {
-          m.status = document.getElementById("mStatus").value;
-          m.minute = parseInt(document.getElementById("mMin").value, 10) || 0;
-          m.homeScore = parseInt(document.getElementById("mHomeScore").value, 10) || 0;
-          m.awayScore = parseInt(document.getElementById("mAwayScore").value, 10) || 0;
-          renderAll();
+      if (isAdmin) {
+        document.getElementById("saveScoreBtn").addEventListener("click", () => {
+          m.homeGoals = Math.max(0, parseInt(document.getElementById("homeGoalsInput").value, 10) || 0);
+          m.awayGoals = Math.max(0, parseInt(document.getElementById("awayGoalsInput").value, 10) || 0);
+          m.played = true;
+          saveState();
+          renderMatches();
+          renderRankings();
+          renderFinalStage();
+          renderStats();
           openMatchModal(m.id);
-        };
-      }
+        });
 
-      const addEvBtn = document.getElementById("addEventBtn");
-      if (addEvBtn) {
-        addEvBtn.onclick = () => {
-          const side = document.getElementById("evSide").value;
-          const type = document.getElementById("evType").value;
-          const pid = parseInt(document.getElementById("evPlayer").value, 10);
-          const player = state.players.find((p) => p.id === pid);
-          const min = parseInt(document.getElementById("mMin").value, 10) || m.minute || 1;
+        document.getElementById("addSubBtn").addEventListener("click", () => {
+          const side = document.getElementById("subTeamSelect").value;
+          const outName = document.getElementById("subOutInput").value.trim();
+          const inName = document.getElementById("subInInput").value.trim();
+          const minute = parseInt(document.getElementById("subMinInput").value, 10) || 1;
+          const arr = side === "home" ? m.subsHome : m.subsAway;
 
-          if (type === "SUB") {
-            if (m.subsCount[side] >= 4) {
-              return alert("Është arritur limiti maksimal i 4 zëvendësimeve për këtë ekip.");
-            }
-            m.subsCount[side]++;
-            m.events.push(`${min}' 🔄 Zëvendësim (${side === "home" ? m.home : m.away}): ${player ? player.name : ""} [${m.subsCount[side]}/4]`);
-          } else if (type === "GOAL") {
-            if (side === "home") m.homeScore++;
-            else m.awayScore++;
-            if (player) player.goals++;
-            m.events.push(`${min}' ⚽ Gol: ${player ? player.name : ""} (${side === "home" ? m.home : m.away})`);
-          } else if (type === "YELLOW") {
-            if (player) player.yellow++;
-            m.events.push(`${min}' 🟨 Karton i verdhë: ${player ? player.name : ""}`);
-          } else if (type === "RED") {
-            if (player) player.red++;
-            m.events.push(`${min}' 🟥 Karton i kuq: ${player ? player.name : ""}`);
+          if (arr.length >= 4) {
+            alert("Është arritur limiti maksimal i 4 zëvendësimeve për këtë ekip.");
+            return;
           }
-          renderAll();
+          if (!outName || !inName) {
+            alert("Plotësoni emrin e lojtarit që del dhe atij që hyn.");
+            return;
+          }
+          arr.push({ out: outName, in: inName, minute });
+          saveState();
+          renderStats();
           openMatchModal(m.id);
-        };
+        });
       }
     }
 
-    function closeMatchModal() {
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("matchModal").classList.remove("open");
-    }
-
-    document.getElementById("adminToggle").onclick = () => {
-      state.admin = !state.admin;
-      renderAll();
-    };
-
-    document.querySelectorAll(".tab").forEach((tab) => {
-      tab.onclick = () => {
-        state.activeTab = tab.dataset.tab;
-        renderAll();
-      };
+      activeMatchId = null;
     });
 
-    renderAll();
+    document.getElementById("matchModal").addEventListener("click", (e) => {
+      if (e.target.id === "matchModal") {
+        e.currentTarget.classList.remove("open");
+        activeMatchId = null;
+      }
+    });
+
+    renderMatches();
   </script>
 </body>
 </html>
